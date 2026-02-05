@@ -1,4 +1,4 @@
-import ToolCard from "./ToolCard";
+import ToolCard from "../ToolCard";
 import type { Tool } from "../../data/tools";
 
 interface ToolsGridProps {
@@ -7,9 +7,15 @@ interface ToolsGridProps {
 
 export default function ToolsGrid({ tools }: ToolsGridProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {tools.map((tool) => (
-        <ToolCard key={tool.id} tool={tool} />
+        <ToolCard
+          key={tool.id}
+          id={tool.id}
+          title={tool.name}
+          description={tool.description}
+          icon={tool.icon}
+        />
       ))}
     </div>
   );

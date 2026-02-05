@@ -1,124 +1,125 @@
 import Sidebar from "../components/layout/Sidebar";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Shield, ShieldAlert, Target, Wifi, Zap, Lock } from "lucide-react";
+import { Shield, ShieldAlert, Target, Wifi, Zap, Lock, Globe, Server, Crosshair } from "lucide-react";
 import { StatCard, ActivityFeed, SystemStatus } from "../components/dashboard/DashboardWidgets";
 
 export default function Dashboard() {
     const navigate = useNavigate();
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1
-            }
-        }
-    };
-
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: { y: 0, opacity: 1 }
-    };
-
     return (
-        <div className="flex h-screen bg-[#0f172a] text-slate-300 font-sans overflow-hidden">
+        <div className="flex h-screen bg-[#050a10] text-slate-300 font-sans overflow-hidden">
             <Sidebar />
 
-            <div className="flex-1 flex flex-col relative overflow-hidden backdrop-blur-3xl">
-                {/* Ambient Background */}
-                <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
-                <div className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[120px] pointer-events-none" />
+            <div className="flex-1 flex flex-col relative overflow-hidden">
+                {/* --- Cyber-Industrial Background --- */}
+                {/* Grid Pattern */}
+                <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:100%_2px,40px_40px,40px_40px] pointer-events-none" />
 
-                <main className="flex-1 overflow-y-auto p-6 md:p-8 relative">
+                {/* Faint World Map / Geo Data Overlay */}
+                <div className="absolute right-0 top-0 w-2/3 h-full opacity-5 pointer-events-none bg-[url('https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg')] bg-no-repeat bg-contain bg-right" />
+
+                <main className="flex-1 overflow-y-auto p-8 relative z-10 custom-scrollbar">
                     <motion.div
-                        initial="hidden"
-                        animate="visible"
-                        variants={containerVariants}
-                        className="max-w-7xl mx-auto space-y-6"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="max-w-[1600px] mx-auto space-y-6"
                     >
                         {/* Header Section */}
-                        <motion.div variants={itemVariants} className="flex items-center justify-between mb-8">
+                        <div className="flex items-end justify-between mb-8 border-b border-slate-800/50 pb-4">
                             <div>
-                                <h1 className="text-3xl font-bold text-white mb-1">
-                                    Operator Console <span className="text-cyan-500">v2.0</span>
+                                <h1 className="text-4xl font-black text-white uppercase tracking-tighter flex items-center gap-3">
+                                    <Globe size={32} className="text-cyan-500" />
+                                    Command Center_
                                 </h1>
-                                <p className="text-slate-400">Welcome back, Administrator. Systems operational.</p>
+                                <p className="text-slate-500 font-mono text-sm mt-1">
+                                    OPERATOR: ADMIN // SESSION_ID: <span className="text-cyan-500">CYB-9982</span>
+                                </p>
                             </div>
-                            <div className="flex items-center gap-2 bg-[#1e293b]/80 border border-slate-700 pk-2 py-1.5 px-3 rounded-full">
-                                <span className="relative flex h-3 w-3">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                                </span>
-                                <span className="text-sm font-medium text-green-400">System Online</span>
+                            <div className="flex items-center gap-4">
+                                <span className="font-mono text-xs text-slate-500 uppercase">System Status</span>
+                                <div className="flex items-center gap-2 bg-emerald-900/10 border border-emerald-500/20 px-3 py-1 rounded">
+                                    <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+                                    <span className="text-sm font-bold text-emerald-500 tracking-wide">ONLINE</span>
+                                </div>
                             </div>
-                        </motion.div>
+                        </div>
 
                         {/* Stats Grid */}
-                        <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                            <StatCard icon={Target} label="Active Targets" value="12" trend="+3 new" color="red" />
-                            <StatCard icon={ShieldAlert} label="Vulnerabilities" value="84" trend="12 critical" color="blue" />
-                            <StatCard icon={Wifi} label="Network Traffic" value="1.2 TB" trend="Stable" color="green" />
-                            <StatCard icon={Zap} label="Threat Level" value="ELEVATED" color="purple" />
-                        </motion.div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <StatCard icon={Target} label="Active Targets" value="12" trend="+3 NEW" color="red" />
+                            <StatCard icon={ShieldAlert} label="Vuln. Detected" value="84" trend="12 CRITICAL" color="blue" />
+                            <StatCard icon={Wifi} label="Net Traffic" value="1.2 TB" trend="STABLE" color="green" />
+                            <StatCard icon={Zap} label="Threat Level" value="HIGH" color="purple" />
+                        </div>
 
                         {/* Main Operations & Layout Grid */}
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[500px]">
-                            {/* Operations Column (Span 2) */}
-                            <motion.div variants={itemVariants} className="lg:col-span-2 grid grid-rows-2 gap-4 h-full">
-                                {/* Red Team Card */}
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[550px]">
+
+                            {/* Operations Panels (Left - Span 8) */}
+                            <div className="lg:col-span-8 grid grid-rows-2 gap-4 h-full">
+                                {/* Red Team Operation Panel */}
                                 <motion.div
-                                    whileHover={{ scale: 1.01 }}
-                                    whileTap={{ scale: 0.99 }}
+                                    whileHover={{ scale: 1.005 }}
                                     onClick={() => navigate('/pentest')}
-                                    className="group cursor-pointer relative overflow-hidden rounded-3xl bg-gradient-to-r from-red-950/30 to-[#1e293b] border border-red-500/10 hover:border-red-500/30 transition-all shadow-lg shadow-black/20"
+                                    className="relative group cursor-pointer bg-[#0f172a]/40 border border-slate-700/50 hover:border-red-500/50 rounded-lg overflow-hidden transition-all duration-300"
                                 >
                                     <div className="absolute inset-0 bg-red-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                                    <div className="absolute -right-20 -top-20 opacity-10 group-hover:opacity-20 transition-opacity rotate-12">
-                                        <Target size={300} className="text-red-500" />
+                                    {/* Icon Background */}
+                                    <Target className="absolute -right-10 -bottom-10 text-red-500/10 w-64 h-64 -rotate-12 transition-transform group-hover:scale-110" />
+
+                                    <div className="absolute top-4 right-4 text-xs font-mono text-red-500 border border-red-500/30 px-2 py-0.5 rounded">
+                                        OFFENSIVE_OPS
                                     </div>
 
                                     <div className="p-8 h-full flex flex-col justify-center relative z-10">
-                                        <div className="bg-red-500/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-4 text-red-500">
-                                            <Shield size={28} />
+                                        <div className="w-16 h-16 bg-red-500/10 border border-red-500/30 rounded-lg flex items-center justify-center mb-4 group-hover:shadow-[0_0_20px_rgba(239,68,68,0.3)] transition-shadow">
+                                            <Crosshair size={32} className="text-red-500" />
                                         </div>
-                                        <h2 className="text-2xl font-bold text-white mb-2 group-hover:text-red-400 transition-colors">Pentest Operations</h2>
-                                        <p className="text-slate-400 max-w-md">Launch offensive security campaigns, manage targets, and execute automated scans.</p>
+                                        <h2 className="text-3xl font-black text-white uppercase italic tracking-tighter mb-2">Red Team</h2>
+                                        <p className="text-slate-400 max-w-md font-mono text-sm border-l-2 border-red-500/30 pl-3">
+                                            Manage adversarial simulations, pentest campaigns, and exploit delivery systems.
+                                        </p>
                                     </div>
                                 </motion.div>
 
-                                {/* Blue Team Card */}
+                                {/* Blue Team Operation Panel */}
                                 <motion.div
-                                    whileHover={{ scale: 1.01 }}
-                                    whileTap={{ scale: 0.99 }}
+                                    whileHover={{ scale: 1.005 }}
                                     onClick={() => navigate('/soc')}
-                                    className="group cursor-pointer relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-950/30 to-[#1e293b] border border-blue-500/10 hover:border-blue-500/30 transition-all shadow-lg shadow-black/20"
+                                    className="relative group cursor-pointer bg-[#0f172a]/40 border border-slate-700/50 hover:border-blue-500/50 rounded-lg overflow-hidden transition-all duration-300"
                                 >
                                     <div className="absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                                    <div className="absolute -right-20 -top-20 opacity-10 group-hover:opacity-20 transition-opacity rotate-12">
-                                        <ShieldAlert size={300} className="text-blue-500" />
+                                    <Shield className="absolute -right-10 -bottom-10 text-blue-500/10 w-64 h-64 -rotate-12 transition-transform group-hover:scale-110" />
+
+                                    <div className="absolute top-4 right-4 text-xs font-mono text-blue-500 border border-blue-500/30 px-2 py-0.5 rounded">
+                                        DEFENSIVE_OPS
                                     </div>
 
                                     <div className="p-8 h-full flex flex-col justify-center relative z-10">
-                                        <div className="bg-blue-500/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-4 text-blue-500">
-                                            <Lock size={28} />
+                                        <div className="w-16 h-16 bg-blue-500/10 border border-blue-500/30 rounded-lg flex items-center justify-center mb-4 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-shadow">
+                                            <Lock size={32} className="text-blue-500" />
                                         </div>
-                                        <h2 className="text-2xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">SOC Operations</h2>
-                                        <p className="text-slate-400 max-w-md">Monitor network defense, analyze logs, and respond to security incidents.</p>
+                                        <h2 className="text-3xl font-black text-white uppercase italic tracking-tighter mb-2">Blue Team</h2>
+                                        <p className="text-slate-400 max-w-md font-mono text-sm border-l-2 border-blue-500/30 pl-3">
+                                            Monitor security events, analyze logs, and manage incident response protocols.
+                                        </p>
                                     </div>
                                 </motion.div>
-                            </motion.div>
+                            </div>
 
-                            {/* Sidebar Column (Stats & Activity) */}
-                            <motion.div variants={itemVariants} className="space-y-4 h-full flex flex-col">
-                                <div className="flex-1">
+                            {/* Sidebar Column (Right - Span 4) */}
+                            <div className="lg:col-span-4 flex flex-col gap-4 h-full bg-[#0b101a]/50 p-4 border border-slate-800/50 rounded-lg">
+                                <div className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-2 flex items-center gap-2">
+                                    <Server size={12} /> Live Telemetry
+                                </div>
+                                <div className="flex-1 min-h-0">
                                     <ActivityFeed />
                                 </div>
                                 <div>
                                     <SystemStatus />
                                 </div>
-                            </motion.div>
+                            </div>
                         </div>
                     </motion.div>
                 </main>

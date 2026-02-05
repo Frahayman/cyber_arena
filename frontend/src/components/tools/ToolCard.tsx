@@ -1,5 +1,6 @@
 import type { Tool } from "../../data/tools";
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 interface ToolCardProps {
   tool: Tool;
@@ -7,6 +8,7 @@ interface ToolCardProps {
 
 function ToolCard({ tool }: ToolCardProps) {
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handleAction = async () => {
     if (tool.id === 'web-crawler') {
@@ -31,8 +33,12 @@ function ToolCard({ tool }: ToolCardProps) {
         setLoading(false);
       }
     } else {
-      // Default action for other tools
-      console.log(`Action for ${tool.name}`);
+      // Navigate to the tool's page
+      if (tool.path) {
+        navigate(tool.path);
+      } else {
+        console.warn(`No path defined for tool: ${tool.name}`);
+      }
     }
   };
 
